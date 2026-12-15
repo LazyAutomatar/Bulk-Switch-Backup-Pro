@@ -44,7 +44,7 @@ Back up a managed switch, router, wireless controller, or access point from one 
 
 ## Download and install
 
-Choose the package for the computer **running the backups**. Everything needed to run the app is included—no extra runtime installation is required. Your network devices just need to be reachable over SSH or Telnet with an account that can read configurations and diagnostics.
+Choose the package for the computer **running the backups**. The .NET runtime is included, so no separate runtime installation is required. Your network devices just need to be reachable over SSH or Telnet with an account that can read configurations and diagnostics.
 
 | Collector | Package from the v3.5.0 release | How to start |
 | --- | --- | --- |
@@ -52,6 +52,8 @@ Choose the package for the computer **running the backups**. Everything needed t
 | Windows x64, portable | [Portable ZIP](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro-win-x64.zip) or [standalone EXE](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro.exe) | Extract the ZIP and run `BulkSwitchBackupPro.exe`, or run the standalone executable. |
 | macOS | [Apple Silicon](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro-osx-arm64.zip) · [Intel](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro-osx-x64.zip) | Extract the ZIP and move `BulkSwitchBackupPro.app` into Applications. |
 | Linux | [x64](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro-linux-x64.tar.gz) · [ARM64](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro-linux-arm64.tar.gz) | Extract the archive and run the included binary or install the application menu entry as shown below. |
+
+The macOS app is not notarized by Apple. If macOS blocks the first launch, open **System Settings → Privacy & Security** and choose **Open Anyway** for Bulk Switch Backup Pro.
 
 <details>
 <summary>Linux launch and desktop installation</summary>
@@ -66,6 +68,8 @@ chmod +x BulkSwitchBackupPro
 ```
 
 For a system-wide install, run `sudo bash ./install.sh` from the extracted directory. The installer places the app under `/opt/bulkswitchbackuppro` and adds the `bulkswitchbackuppro` launcher.
+
+Desktop distributions already include the libraries the app needs. On a minimal system, such as a server image or WSL, install them first. On Debian or Ubuntu: `sudo apt install libicu78 libice6 libsm6 libfontconfig1`, using the `libicu` version your release offers (for example `libicu74` on Ubuntu 24.04).
 
 </details>
 
