@@ -256,7 +256,7 @@ The selected switch returned `% Invalid input` for `show vlan`. Other commands o
 | **failed-commands.json** | Automation error triage | Standalone structured failure export from Command Results listing target IP, hostname, requested command, error description, and raw device response. |
 | **Open Temp** | Immediate session inspection | Direct shortcut to the active working staging folder. Export required archives before quitting the session. |
 
-Both ZIP formats are ordinary, unencrypted archives. Each current-run ZIP verifies the snapshot file hashes before export. Older folders without a manifest list their text files under `unverifiedFiles`.
+Both ZIP formats are ordinary, unencrypted archives. Each current-run ZIP verifies the snapshot file hashes before export. Older folders without a manifest list their text files under `unverifiedFiles`. Every manifest field, command outcome and redaction rule is described in [Capture manifest, snapshots and ZIP exports](docs/ASSESSMENT_EXPORTS.md).
 
 ### Sharing ZIP redaction
 
