@@ -2,7 +2,7 @@
 
 # Bulk Switch Backup Pro
 
-[![Release Version](https://img.shields.io/badge/version-3.4.0-blue.svg)](CHANGELOG.md)
+[![Release Version](https://img.shields.io/badge/version-3.5.0-blue.svg)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-Windows%20|%20macOS%20|%20Linux-lightgrey.svg)](#downloads)
 [![License](https://img.shields.io/badge/license-Freeware%20EULA-green.svg)](EULA.txt)
 [![Author](https://img.shields.io/badge/developer-Yash%20Nalawde-orange.svg)](#author)
@@ -15,14 +15,15 @@ Back up a managed switch, router, wireless controller, or access point from one 
 
 ![Run and Monitor with target input and profile settings on the left and three example device results on the right](Assets/readme/run-monitor.png)
 
-*Run & Monitor in v3.4.0, with synthetic device rows. The first switch reached 100% with two rejected commands. Read the Status column before treating a finished run as a complete capture.*
+*Run & Monitor with synthetic device rows. The first switch reached 100% with two rejected commands. Read the Status column before treating a finished run as a complete capture.*
 
 > [!NOTE]
-> **What's New in v3.4.0** (27 November 2026)
-> - **Automatic Background Update Check**: Checks for new releases automatically on startup and shows a clickable **Update** pill in the title bar when a newer version is available.
-> - **Hardened Silent Updater**: Verifies official download origin and SHA-256 checksums before upgrading silently in the background and relaunching automatically.
-> - **Dedicated Cisco Router & Expanded Catalyst Support**: Automatic recognition of Cisco routers plus full interface/transceiver, MAC count, and stack-port diagnostics.
-> - **Subnets, IP Ranges & Encrypted Vault**: Enter entire subnets and ranges directly in the target list, and reuse logins across Windows, macOS, and Linux.
+> **What's New in v3.5.0** (15 December 2026)
+> - **No silent downgrade to Telnet**: SSH errors are reported while port 22 is open; Telnet is used only when SSH is unreachable.
+> - **SSH host keys remembered**: a device whose host key changes is stopped and explained instead of trusted.
+> - **Saved credentials stay opt-in**: the vault is tried only when you allow it, and never over Telnet unless you also allow that.
+> - **Signed-installer check**: in-app updates run only an installer signed with the Bulk Switch Backup Pro certificate.
+> - **Clearer target list**: invalid entries are listed and block Start; theme and zoom are remembered between sessions.
 >
 > See the full [Changelog](CHANGELOG.md) for complete release details.
 
@@ -45,12 +46,12 @@ Back up a managed switch, router, wireless controller, or access point from one 
 
 Choose the package for the computer **running the backups**. Everything needed to run the app is included—no extra runtime installation is required. Your network devices just need to be reachable over SSH or Telnet with an account that can read configurations and diagnostics.
 
-| Collector | Package from the v3.4.0 release | How to start |
+| Collector | Package from the v3.5.0 release | How to start |
 | --- | --- | --- |
-| Windows x64 | [Setup wizard](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.4.0/BulkSwitchBackupPro_Setup.exe) | Run the installer, then open **Bulk Switch Backup Pro** from Start. |
-| Windows x64, portable | [Portable ZIP](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.4.0/BulkSwitchBackupPro-win-x64.zip) or [standalone EXE](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.4.0/BulkSwitchBackupPro.exe) | Extract the ZIP and run `BulkSwitchBackupPro.exe`, or run the standalone executable. |
-| macOS | [Apple Silicon](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.4.0/BulkSwitchBackupPro-osx-arm64.zip) · [Intel](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.4.0/BulkSwitchBackupPro-osx-x64.zip) | Extract the ZIP and move `BulkSwitchBackupPro.app` into Applications. |
-| Linux | [x64](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.4.0/BulkSwitchBackupPro-linux-x64.tar.gz) · [ARM64](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.4.0/BulkSwitchBackupPro-linux-arm64.tar.gz) | Extract the archive and run the included binary or install the application menu entry as shown below. |
+| Windows x64 | [Setup wizard](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro_Setup.exe) | Run the installer, then open **Bulk Switch Backup Pro** from Start. |
+| Windows x64, portable | [Portable ZIP](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro-win-x64.zip) or [standalone EXE](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro.exe) | Extract the ZIP and run `BulkSwitchBackupPro.exe`, or run the standalone executable. |
+| macOS | [Apple Silicon](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro-osx-arm64.zip) · [Intel](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro-osx-x64.zip) | Extract the ZIP and move `BulkSwitchBackupPro.app` into Applications. |
+| Linux | [x64](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro-linux-x64.tar.gz) · [ARM64](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro-linux-arm64.tar.gz) | Extract the archive and run the included binary or install the application menu entry as shown below. |
 
 <details>
 <summary>Linux launch and desktop installation</summary>
@@ -71,7 +72,7 @@ For a system-wide install, run `sudo bash ./install.sh` from the extracted direc
 <details>
 <summary>Silent installation and Windows signing</summary>
 
-Download the [silent installation launcher](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.4.0/BulkSwitchBackupPro_Install_Silent.cmd) into the same folder as `BulkSwitchBackupPro_Setup.exe`. Run the launcher from PowerShell.
+Download the [silent installation launcher](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro_Install_Silent.cmd) into the same folder as `BulkSwitchBackupPro_Setup.exe`. Run the launcher from PowerShell.
 
 ```powershell
 .\BulkSwitchBackupPro_Install_Silent.cmd
@@ -80,7 +81,7 @@ $LASTEXITCODE
 
 The launcher waits for setup, returns its exit code, and writes `%TEMP%\BulkSwitchBackupPro-Silent-Install.log`. Its optional arguments are the installer path, installation directory, and log path, in that order.
 
-The v3.4.0 Windows executable and installer carry Yash Nalawde publisher metadata and a timestamped self-signed signature. Windows may display SmartScreen or Unknown Publisher warnings. To check the installer download, compare `Get-FileHash .\BulkSwitchBackupPro_Setup.exe -Algorithm SHA256` with the `sha256` field in the [v3.4.0 update manifest](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.4.0/update_manifest.json).
+The v3.5.0 Windows executable and installer carry Yash Nalawde publisher metadata and a timestamped self-signed signature. Windows may display SmartScreen or Unknown Publisher warnings. To check the installer download, compare `Get-FileHash .\BulkSwitchBackupPro_Setup.exe -Algorithm SHA256` with the `sha256` field in the [v3.5.0 update manifest](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/update_manifest.json).
 
 </details>
 
@@ -115,7 +116,7 @@ The worked example uses **WLC-9800** at **192.0.2.1**, a documentation address. 
 
 ### Discover devices from a seed
 
-Start with a switch you administer, enable **Recursive CDP / LLDP Neighbor Crawl**, and set **Discovery Subnet Filter (Optional)** to the management network you intend to collect. Enable **Include Discovered Access Points** for AP inventory and backup. Both discovery and AP inclusion start off.
+Start with a switch you administer, enable **Recursive CDP / LLDP Neighbor Crawl**, and set **Discovery Subnet Filter (Optional)** to the management network you intend to collect, as a CIDR block (`10.10.0.0/16`) or whole octets (`192.168.1` means `192.168.1.0/24`). Enable **Include Discovered Access Points** for AP inventory and backup. Both discovery and AP inclusion start off.
 
 For example, suppose `SW-01` advertises `AP-01` on its local `Gi1/0/8`, with remote port `GigabitEthernet0` and management IP `192.0.2.20`. The AP row gives you two different ways to investigate it. **Uplink** and **Port Link** identify the switch and wired port to inspect for link or power problems. The **IP Address** lets the collector open a separate session to the AP for its own wired-interface, radio and CAPWAP output. A WLC capture supplies the controller’s view of APs and clients.
 
@@ -186,13 +187,15 @@ For a single run, enter a username, password and optional enable secret in **Run
 | --- | --- |
 | **Create / Unlock Vault → Save Credential** | Give a login a recognizable label, such as *Branch switches*. Save the device username, password and optional enable secret. |
 | **Apply to Session** or **Quick Preset (Unlocked Vault)** | Fill the active session fields with one chosen login directly from Run & Monitor. |
-| **Failover to saved credentials if needed** | Allow the collector to try additional logins from the unlocked pool after the active login fails. Clear this option when only the selected account should be tried. |
+| **Try saved credentials if these fail** (Run & Monitor) | Off by default. When on, the collector tries the unlocked vault's logins after the session login fails, on every device in the run, including discovered neighbours. **Also over Telnet (unencrypted)** separately allows those saved logins on Telnet-only devices; without it they are only sent over SSH. |
 | **Lock Vault** or **Delete** | Locking clears active credential fields and wipes key material from RAM. Delete removes the selected preset. |
 | **Forgot Password? Erase & Reset Vault** | Completely erases an inaccessible vault and reinitializes clean storage if the master password is lost. |
 
 Your saved logins are stored in a portable, password-protected encrypted vault—no cloud account is required, and it works identically across Windows, macOS, and Linux. Sensitive login details are cleared from memory as soon as you lock the vault or close the app. To move your saved logins to another computer, copy `BulkSwitchBackupPro/Credentials/vault.json` from your user application-data folder (`%APPDATA%` on Windows, `~/.config` on Linux/macOS) to the target machine and unlock it with the same master password.
 
-The collector tries SSH on port 22 first. A connection or negotiation failure can trigger Telnet on port 23. Telnet carries credentials and device output in clear text, so use it on a trusted management network. An SSH authentication rejection advances to the next available credential. The **Protocol** column identifies the connection actually used.
+The collector tries SSH on port 22 first and uses Telnet on port 23 only when SSH is unreachable. If port 22 answers but SSH fails (for example, no common key-exchange algorithm), the device is reported as failed instead of retried in clear text. Telnet carries credentials and device output in clear text, so use it only on a trusted management network. An SSH authentication rejection advances to the next available credential. The **Protocol** column identifies the connection actually used.
+
+The first SSH connection to a device records its host key in `BulkSwitchBackup/known_hosts` in your application-data folder. If the key later changes, that device stops with a host-key warning. After confirming a legitimate replacement (for example, a new supervisor), remove the device's line from that file and run again.
 
 Older switches can present a second `Username:` and `Password:` after the initial `login:` exchange. The collector handles repeated prompts with a bounded retry count and waits for a device prompt before sending backup commands. A rejected login or password-change prompt ends that login attempt.
 

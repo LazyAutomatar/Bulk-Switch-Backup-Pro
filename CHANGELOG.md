@@ -2,6 +2,31 @@
 
 Changes for Bulk Switch Backup Pro are tracked independently from the other network applications.
 
+## [3.5.0] - 2026-12-15
+
+### Security
+- SSH never falls back to Telnet while port 22 is open. Telnet is used only when SSH is unreachable, so a key-exchange or authentication error is reported instead of retried in clear text.
+- SSH host keys are remembered on first connection (`known_hosts` in the app-data folder). A changed key stops that device with an explanation.
+- Saved vault credentials are tried only when **Try saved credentials if these fail** is on, and over Telnet only with the separate **Also over Telnet (unencrypted)** option. Both start off.
+- The updater runs a downloaded installer only when its Authenticode signature is intact and signed by the Bulk Switch Backup Pro release certificate, in addition to the existing SHA-256 check.
+- The update token is sent only to GitHub over HTTPS, and download URLs are checked after path normalisation.
+- The vault folder and the failed-commands report are created readable by the current user only.
+- Sharing ZIP redaction now covers SNMP communities with read/write keywords, OSPF/IS-IS authentication keys, ISAKMP keys and more cipher formats.
+
+### Fixed
+- Invalid target entries are listed under the target box and block **Start Backup** instead of counting as devices. Ranges at the top of the address space, hostnames and IPv6 literals are accepted; the list is capped at 16,384 hosts.
+- The discovery subnet filter matches CIDR blocks or whole octets, so `192.168.1` no longer admits `192.168.10.x`. An invalid filter is reported before the run.
+- **Cancel Backup** marks unfinished rows as Cancelled or Not started instead of leaving them Probing.
+- Each running copy of the app keeps its own temporary session folder; starting a second copy no longer deletes the first copy's backups.
+- Login detection waits for the device prompt, recognises password-change prompts and Cisco `Login invalid`, and no longer mistakes `[OK]` or `[confirm]` for a prompt.
+- A device whose evidence fails to seal is marked failed without stopping the other devices.
+
+### Changed
+- The theme button cycles System, Dark and Light, and the theme and zoom level are restored at the next start.
+- Deleting a saved credential asks for confirmation. Importing a target file adds to the list instead of replacing it.
+- The success tick on the Run page appears only after a run in which every device completed. Counters and the console follow the Light theme.
+- Calmer type and copy across Run & Monitor, Saved Credentials and About.
+
 ## [3.4.0] - 2026-11-27
 
 ### Security & Reliability
