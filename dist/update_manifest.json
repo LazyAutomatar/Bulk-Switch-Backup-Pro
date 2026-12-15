@@ -1,0 +1,10 @@
+﻿{
+    "version":  "3.4.0",
+    "title":  "Bulk Switch Backup Pro 3.4.0",
+    "windowsSigning":  "developmentCertificate",
+    "releaseNotes":  "### Security \u0026 Reliability\n- Upgraded the in-app updater to fetch the release manifest directly from GitHub Releases without hitting REST API rate limits.\n- Enforced HTTPS origin-locking to official repository releases, mandatory 64-character SHA-256 digest verification, atomic `.part` download staging, and `\"MZ\"` executable header validation.\n- Added corporate proxy credentials and GZip/Deflate decompression support for update checks and downloads, plus full SemVer pre-release version ordering.",
+    "publishedAt":  "2026-11-27T10:38:43.8424874Z",
+    "downloadUrl":  "https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.4.0/BulkSwitchBackupPro_Setup.exe",
+    "sha256":  "5f25a8407b61ba8229eaba59a5e1680cac3ed2392733ec3aafb36b0a9c30b8c4",
+    "fileSizeBytes":  47437464
+}
