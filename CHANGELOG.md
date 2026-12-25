@@ -2,6 +2,31 @@
 
 Changes for Bulk Switch Backup Pro are tracked independently from the other network applications.
 
+## [3.6.0] - 2026-12-25
+
+### Updating on Windows: install this version by hand
+- Choose "Open Release Downloads" in the program or open the release page, download BulkSwitchBackupPro_Setup.exe, close Bulk Switch Backup Pro and run the file. It installs over your current version and keeps your settings and backups.
+- The Windows files of this version are not signed. "Download & Install" in 3.5.0 accepts only signed files: it stops at "Downloading update: 100%" and installs nothing. Your 3.5.0 is not changed.
+- Windows may warn about an unknown publisher. Before you run the file, you can compare its SHA-256 with the sha256 value in update_manifest.json on the release page.
+- Saved logins that 3.5.0 or an earlier version lost must be entered again, see Fixed below.
+
+### Added
+- Linux: `./install.sh` installs for the current user without root, and `sudo ./install.sh --system` installs for everyone. Running it again updates the installed copy. `uninstall.sh` removes the program and keeps your saved data. If you installed 3.5.0 or older with `sudo`, update with `sudo ./install.sh --system`, or remove that copy first with `sudo ./uninstall.sh --system`.
+
+### Fixed
+- **Saved Credentials**: the packaged program wrote an empty vault file, so saved logins were lost after locking the vault or closing the program. They are now kept. **If you saved logins with 3.5.0 or an earlier version and the vault no longer opens, you must enter them again**: they were never stored and cannot be recovered. The program says so when you unlock the old vault; choose **Erase & Reset Vault** and enter them once more. Backups are not affected.
+- Theme and zoom are remembered after a restart in the packaged program.
+- Linux: on an account without a `~/.config` folder, settings, known hosts and the vault no longer land in the folder the program was started from. Files already saved in such a folder are not moved.
+- A command that times out is reported with its proper error name in the packaged program.
+- The menu always opens in view, also when a small window is scrolled.
+
+### Changed
+- New logo in the program, the menu entry and the installer.
+- The menu button sits in the title bar, and the empty strip above the pages is gone.
+- Spacing is evened on **Command Reference**, and the "Time" heading on **Command Results** is no longer cut off. The note about the unlocked vault stays inside its box.
+- Large backup runs use less memory: the program no longer keeps a second copy of each finished device's output.
+- Device recognition during CDP/LLDP discovery does less repeated work on networks with many neighbours.
+
 ## [3.5.0] - 2026-12-15
 
 ### Security

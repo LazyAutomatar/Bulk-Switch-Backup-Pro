@@ -2,7 +2,7 @@
 
 # Bulk Switch Backup Pro
 
-[![Release Version](https://img.shields.io/badge/version-3.5.0-blue.svg)](CHANGELOG.md)
+[![Release Version](https://img.shields.io/badge/version-3.6.0-blue.svg)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-Windows%20|%20macOS%20|%20Linux-lightgrey.svg)](#downloads)
 [![License](https://img.shields.io/badge/license-Freeware%20EULA-green.svg)](EULA.txt)
 [![Author](https://img.shields.io/badge/developer-Yash%20Nalawde-orange.svg)](#author)
@@ -13,17 +13,19 @@ Back up a managed switch, router, wireless controller, or access point from one 
 
 [Downloads](#downloads) · [First backup](#quick-start) · [Feature guide](#feature-guide) · [Command Reference](#command-reference) · [Failed commands](#results) · [ZIP exports](#exports) · [Support](#support)
 
-![Run and Monitor with target input and profile settings on the left and three example device results on the right](Assets/readme/run-monitor.png)
+![The app window on Run and Monitor, with the menu button in the title bar, target and credential settings on the left, and three example devices: one completed with warnings, one failed login and one in progress](Assets/readme/run-monitor.png)
 
-*Run & Monitor with synthetic device rows. The first switch reached 100% with two rejected commands. Read the Status column before treating a finished run as a complete capture.*
+*Run & Monitor with invented devices. The first switch reached 100% with two rejected commands, the second failed to log in and the third is still being captured. Read the Status column before treating a finished run as a complete capture.*
 
 > [!NOTE]
-> **What's New in v3.5.0** (15 December 2026)
-> - **No silent downgrade to Telnet**: SSH errors are reported while port 22 is open; Telnet is used only when SSH is unreachable.
-> - **SSH host keys remembered**: a device whose host key changes is stopped and explained instead of trusted.
-> - **Saved credentials stay opt-in**: the vault is tried only when you allow it, and never over Telnet unless you also allow that.
-> - **Signed-installer check**: in-app updates run only an installer signed with the Bulk Switch Backup Pro certificate.
-> - **Clearer target list**: invalid entries are listed and block Start; theme and zoom are remembered between sessions.
+> **What's New in v3.6.0** (25 December 2026)
+> - **Windows: update by hand**: the Windows files of this version are not signed, so 3.5.0 refuses to install them itself. [Download the installer and run it](#update-on-windows).
+> - **Saved logins are kept**: 3.5.0 lost them when the vault was locked or the program closed. If your old vault is reported as empty, choose **Erase & Reset Vault** once and enter them again.
+> - **Linux install without root**: `./install.sh` installs for your own user; running it again updates.
+> - **Menu button in the title bar**: the empty strip above the pages is gone.
+> - **Menu opens in view**: also when a small window is scrolled.
+> - **Less memory on large runs**: each finished device's output is no longer kept twice.
+> - **CDP / LLDP discovery**: less repeated work on networks with many neighbours.
 >
 > See the full [Changelog](CHANGELOG.md) for complete release details.
 
@@ -46,37 +48,58 @@ Back up a managed switch, router, wireless controller, or access point from one 
 
 Choose the package for the computer **running the backups**. The .NET runtime is included, so no separate runtime installation is required. Your network devices just need to be reachable over SSH or Telnet with an account that can read configurations and diagnostics.
 
-| Collector | Package from the v3.5.0 release | How to start |
+| Collector | Package from the v3.6.0 release | How to start |
 | --- | --- | --- |
-| Windows x64 | [Setup wizard](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro_Setup.exe) | Run the installer, then open **Bulk Switch Backup Pro** from Start. |
-| Windows x64, portable | [Portable ZIP](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro-win-x64.zip) or [standalone EXE](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro.exe) | Extract the ZIP and run `BulkSwitchBackupPro.exe`, or run the standalone executable. |
-| macOS | [Apple Silicon](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro-osx-arm64.zip) · [Intel](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro-osx-x64.zip) | Extract the ZIP and move `BulkSwitchBackupPro.app` into Applications. |
-| Linux | [x64](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro-linux-x64.tar.gz) · [ARM64](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro-linux-arm64.tar.gz) | Extract the archive and run the included binary or install the application menu entry as shown below. |
+| Windows x64 | [Setup wizard](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.6.0/BulkSwitchBackupPro_Setup.exe) | Run the installer, then open **Bulk Switch Backup Pro** from Start. |
+| Windows x64, portable | [Portable ZIP](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.6.0/BulkSwitchBackupPro-win-x64.zip) or [standalone EXE](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.6.0/BulkSwitchBackupPro.exe) | Extract the ZIP and run `BulkSwitchBackupPro.exe`, or run the standalone executable. |
+| macOS | [Apple Silicon](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.6.0/BulkSwitchBackupPro-osx-arm64.zip) · [Intel](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.6.0/BulkSwitchBackupPro-osx-x64.zip) | Extract the ZIP and move `BulkSwitchBackupPro.app` into Applications. |
+| Linux | [x64](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.6.0/BulkSwitchBackupPro-linux-x64.tar.gz) · [ARM64](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.6.0/BulkSwitchBackupPro-linux-arm64.tar.gz) | Extract the archive and run `./install.sh`, as shown under [Install on Linux](#install-on-linux). |
 
-The macOS app is not notarized by Apple. If macOS blocks the first launch, open **System Settings → Privacy & Security** and choose **Open Anyway** for Bulk Switch Backup Pro.
+The macOS app is not notarized by Apple. If macOS blocks the first launch, follow Apple's own help on [opening apps from unidentified (unknown) developers](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac) and decide there whether to trust it.
 
-<details>
-<summary>Linux launch and desktop installation</summary>
+<a id="update-on-windows"></a>
 
-For the x64 package, run these commands from the download directory. Substitute `linux-arm64` in both paths for ARM64.
+### Update on Windows from 3.5.0 or older
 
-```sh
-tar -xzf BulkSwitchBackupPro-linux-x64.tar.gz
-cd linux-x64
-chmod +x BulkSwitchBackupPro
-./BulkSwitchBackupPro
-```
+The Windows files of v3.6.0 are **not signed**. **Download & Install** in 3.5.0 accepts only signed installers: it stops at "Downloading update: 100%" and installs nothing. Your 3.5.0 is not changed. Update by hand:
 
-For a system-wide install, run `sudo bash ./install.sh` from the extracted directory. The installer places the app under `/opt/bulkswitchbackuppro` and adds the `bulkswitchbackuppro` launcher.
+1. Download the [setup wizard](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.6.0/BulkSwitchBackupPro_Setup.exe) and [compare its SHA-256](#check-a-download).
+2. Close Bulk Switch Backup Pro and run the file. Windows may warn about an unknown publisher. The installer replaces your current version and keeps your settings and backups.
+3. If the program says your old vault is empty, choose **Erase & Reset Vault** and enter your saved logins again. The earlier version never stored them, so they cannot be recovered.
+
+### Check a download
+
+The [release page](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/tag/v3.6.0) shows a SHA-256 value next to each file. Before you open a file, work out its value on your computer and compare the two. If they differ, delete the file and download it again.
+
+| Computer | Command (use the name of your file) |
+| --- | --- |
+| Windows (PowerShell) | `Get-FileHash .\BulkSwitchBackupPro_Setup.exe -Algorithm SHA256` |
+| macOS | `shasum -a 256 BulkSwitchBackupPro-osx-arm64.zip` |
+| Linux | `sha256sum BulkSwitchBackupPro-linux-x64.tar.gz` |
+
+### Install on Linux
+
+1. Download `BulkSwitchBackupPro-linux-x64.tar.gz` (or `BulkSwitchBackupPro-linux-arm64.tar.gz` for ARM64) from the [releases page](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/tag/v3.6.0).
+2. Extract the archive and run the installer. No `sudo` is needed. For ARM64, use `linux-arm64` in both names.
+   ```sh
+   tar -xzf BulkSwitchBackupPro-linux-x64.tar.gz
+   cd linux-x64
+   ./install.sh
+   ```
+   The program goes to `~/.local/share/bulk-switch-backup`, with a launcher link at `~/.local/bin/bulkswitchbackuppro`, a menu entry and an icon. To install for all users under `/opt/bulkswitchbackuppro`, run `sudo ./install.sh --system` instead.
+3. Start **Bulk Switch Backup Pro** from your applications menu, or run `bulkswitchbackuppro`. If `~/.local/bin` is not in your `PATH`, run `~/.local/bin/bulkswitchbackuppro`.
+4. To update, extract the newer archive and run the installer again the same way (with `sudo ... --system` for a system-wide install). Settings, known hosts, the credential vault and your backups stay.
+5. To uninstall and keep your saved data, run `~/.local/share/bulk-switch-backup/uninstall.sh`, or `sudo /opt/bulkswitchbackuppro/uninstall.sh --system` for a system-wide install.
+
+> [!IMPORTANT]
+> **Installed 3.5.0 or older with `sudo`?** That copy is in `/opt/bulkswitchbackuppro`. Either update it with `sudo ./install.sh --system`, or remove it first with `sudo ./uninstall.sh --system` from the new archive and then install without root. Otherwise you have two copies.
 
 Desktop distributions already include the libraries the app needs. On a minimal system, such as a server image or WSL, install them first. On Debian or Ubuntu: `sudo apt install libicu78 libice6 libsm6 libfontconfig1`, using the `libicu` version your release offers (for example `libicu74` on Ubuntu 24.04).
-
-</details>
 
 <details>
 <summary>Silent installation and Windows signing</summary>
 
-Download the [silent installation launcher](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/BulkSwitchBackupPro_Install_Silent.cmd) into the same folder as `BulkSwitchBackupPro_Setup.exe`. Run the launcher from PowerShell.
+Download the [silent installation launcher](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.6.0/BulkSwitchBackupPro_Install_Silent.cmd) into the same folder as `BulkSwitchBackupPro_Setup.exe`. Run the launcher from PowerShell.
 
 ```powershell
 .\BulkSwitchBackupPro_Install_Silent.cmd
@@ -85,7 +108,7 @@ $LASTEXITCODE
 
 The launcher waits for setup, returns its exit code, and writes `%TEMP%\BulkSwitchBackupPro-Silent-Install.log`. Its optional arguments are the installer path, installation directory, and log path, in that order.
 
-The v3.5.0 Windows executable and installer carry Yash Nalawde publisher metadata and a timestamped self-signed signature. Windows may display SmartScreen or Unknown Publisher warnings. To check the installer download, compare `Get-FileHash .\BulkSwitchBackupPro_Setup.exe -Algorithm SHA256` with the `sha256` field in the [v3.5.0 update manifest](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.5.0/update_manifest.json).
+The v3.6.0 Windows executable and installer are **not signed**. They name Yash Nalawde as publisher in their file details, but no signature proves it. Windows may display SmartScreen or Unknown Publisher warnings. To check the installer download, [compare its SHA-256](#check-a-download). The same value is in the `sha256` field of the [v3.6.0 update manifest](https://github.com/LazyAutomatar/Bulk-Switch-Backup-Pro/releases/download/v3.6.0/update_manifest.json).
 
 </details>
 
@@ -148,7 +171,7 @@ For example, suppose `SW-01` advertises `AP-01` on its local `Gi1/0/8`, with rem
 
 In **Command Reference**, select **Auto-detect (multi-vendor switches / WLC)** and choose a family under **Supported device platforms**. The panel shows its device type, diagnostic command count, paging setup, configuration capture command and ordered command list. Selecting a family here changes the preview. During a run, the collector reads identity evidence from each device and builds its actual command list. Auto stops after identification if it cannot recognize the OS.
 
-![Command Reference with Juniper Junos selected, showing the paging command, configuration command and seven diagnostics](Assets/readme/command-reference.png)
+![The app window on Command Reference with Juniper Junos selected, showing the paging setup, the configuration capture command and the ordered list of seven commands](Assets/readme/command-reference.png)
 
 For example, the Junos palette uses `set cli screen-length 0` for paging and `show configuration | no-more` for configuration. An IOS switch uses `terminal length 0` and `show running-config`. The four named Cisco templates in the selector are read-only starting points. Built-in runs still adapt to the detected device. Stack commands in the preview require a supported model at capture time.
 
@@ -304,7 +327,7 @@ At run level, `snapshotId`, UTC timestamps and `requestedTargets` identify the c
 
 ## Review changes before upgrading
 
-Open **About & System → Release Changelog & History** to read installed release notes offline. Choose **Check for Updates** for the published version and its changes. On Windows, **Review Update** opens the confirmation step before **Download & Install** closes the app and launches setup. On macOS and Linux, use **Open Release Downloads** to get the matching package.
+Open **About & System → Release Changelog & History** to read installed release notes offline. Choose **Check for Updates** for the published version and its changes. On Windows, **Review Update** opens the confirmation step before **Download & Install** closes the app and launches setup. The app installs only signed installers this way; for an unsigned release such as v3.6.0, use **Open Release Downloads** and [run the installer yourself](#update-on-windows). On macOS and Linux, use **Open Release Downloads** to get the matching package.
 
 <a id="support"></a>
 
